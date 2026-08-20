@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABD Global Consulting — Study in Portugal, in English</title>
+<meta name="description" content="ABD Global Consulting helps students from Tunisia, Algeria and Morocco apply to English-taught degrees in Portugal: admission, diploma recognition, study visa and arrival support.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%232C6E9B' stroke-width='5'%3E%3Cpath d='M24 24H96V96H24Z'/%3E%3Cpath d='M60 9.1L110.9 60L60 110.9L9.1 60Z'/%3E%3C/g%3E%3Cpath d='M60,60 L50.1,50.1 L60.0,18.0 Z' fill='%23E0A03A'/%3E%3Cpath d='M60,60 L60.0,18.0 L69.9,50.1 Z' fill='%230E2A47'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Reem+Kufi:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ABD Global Consulting — design tokens
+   Sidi Bou Saïd blue-and-white meets Portuguese azulejo: the two
+   traditions share a palette and a name (azulejo < az-zulayj).
+   Gold accent from zellij. The door is the brand.
+   ============================================================ */
+:root{
+  --ink:     #0E2A47;
+  --glaze:   #2C6E9B;
+  --sea:     #8FC0D0;
+  --ceramic: #EFF3F6;
+  --white:   #FFFFFF;
+  --saffron: #E0A03A;
+  --slate:   #52646F;
+  --line:    rgba(14,42,71,.14);
+
+  --display: "Fraunces", Georgia, serif;
+  --body:    "Karla", system-ui, -apple-system, sans-serif;
+  --mono:    "DM Mono", ui-monospace, monospace;
+
+  --shell: 1180px;
+  --gut: clamp(20px, 5vw, 56px);
+
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%232C6E9B' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 28A28 28 0 0 1 28 0M28 56A28 28 0 0 1 56 28'/%3E%3Cpath d='M28 9L47 28L28 47L9 28Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0h56v56H0z' stroke-width='1' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  --tile-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E0A03A' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 28A28 28 0 0 1 28 0M28 56A28 28 0 0 1 56 28'/%3E%3Cpath d='M28 9L47 28L28 47L9 28Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Arabic typography: geometric kufic display, Noto for text */
+[lang="ar"]{ --display:"Reem Kufi", serif; --body:"Noto Sans Arabic", sans-serif; --mono:"Noto Sans Arabic", sans-serif; }
+[lang="ar"] body, [lang="ar"] p, [lang="ar"] li{ line-height:1.9 }
+[lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3,[lang="ar"] h4{ letter-spacing:0; line-height:1.4 }
+[lang="ar"] .eyebrow,[lang="ar"] .svc__tag,[lang="ar"] .chan small,
+[lang="ar"] .offices span,[lang="ar"] .mark__sub,[lang="ar"] .lang button{
+  letter-spacing:0; text-transform:none; font-weight:600
+}
+[lang="ar"] .hero h1{ font-size:clamp(2rem,5.4vw,3.5rem) }
+[dir="rtl"] .svc:hover{ transform:translateX(-4px) }
+[dir="rtl"] .fact::after{ transform-origin:right }
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--ceramic); color:var(--ink);
+  font:400 17px/1.65 var(--body); -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:var(--glaze)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:2px}
+
+.shell{max-width:var(--shell);margin:0 auto;padding:0 var(--gut)}
+.eyebrow{
+  font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--glaze);display:flex;align-items:center;gap:.7em;margin:0 0 18px
+}
+.eyebrow::before{content:"";width:22px;height:22px;background:var(--tile-gold);background-size:22px;flex:none}
+.lede{font-size:1.12rem;color:var(--slate);max-width:60ch}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.55em;
+  font:600 15px/1 var(--body);padding:15px 24px;border-radius:2px;
+  text-decoration:none;border:1.5px solid transparent;
+  transition:transform .16s ease, background .16s ease, color .16s ease;
+}
+.btn--gold{background:var(--saffron);color:#241703}
+.btn--gold:hover{transform:translateY(-2px);background:#EDB250}
+.btn--onDark{border-color:rgba(255,255,255,.5);color:#fff}
+.btn--onDark:hover{background:#fff;color:var(--ink)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:60;background:rgba(239,243,246,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;gap:16px;min-height:74px;flex-wrap:wrap;padding-block:10px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.mark svg{height:42px;width:auto;flex:none}
+.mark__name{font:600 21px/1 var(--display);letter-spacing:.05em;display:block}
+.mark__name em{font-style:normal;color:var(--glaze);font-weight:400;font-size:.6em;letter-spacing:.13em}
+.mark__sub{display:block;font:400 10px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--slate);margin-top:4px}
+.navlinks{display:flex;gap:20px}
+.navlinks a{font:500 14px/1 var(--body);color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}
+.navlinks a:hover{border-color:var(--saffron)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:2px;overflow:hidden;flex:none}
+.lang button{font:600 11px/1 var(--mono);letter-spacing:.08em;padding:9px 10px;border:0;cursor:pointer;background:transparent;color:var(--slate)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--ceramic)}
+@media(max-width:980px){.navlinks{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
+.hero__in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(56px,8vw,104px) 0}
+.hero .eyebrow{color:var(--sea)}
+.hero h1{font-size:clamp(2.4rem,6.2vw,4.3rem);letter-spacing:-.03em}
+.hero h1 em{font-style:italic;color:var(--saffron)}
+.hero p{color:rgba(255,255,255,.82);font-size:1.1rem;max-width:46ch}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero__note{font:400 13px/1.5 var(--mono);color:var(--sea);margin-top:22px}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.22)}
+.wall span{aspect-ratio:1;background:var(--tile);background-size:cover;background-color:#fff;opacity:0;animation:lay .5s ease forwards}
+.wall span:nth-child(4n){background-image:var(--tile-gold);background-color:#0E2A47}
+@keyframes lay{from{opacity:0;transform:scale(.82) rotate(-6deg)}to{opacity:1;transform:none}}
+@media(max-width:820px){.hero__in{grid-template-columns:1fr}.wall{max-width:340px}}
+
+.calcada{height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 20px),var(--saffron)}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(56px,8vw,100px) 0}
+.sec--white{background:var(--white)}
+.sec--ink{background:var(--ink);color:#fff}
+.sec--ink .lede{color:rgba(255,255,255,.78)}
+.sec--ink .eyebrow{color:var(--sea)}
+.sec__head{max-width:46ch;margin-bottom:clamp(34px,5vw,54px)}
+.sec__head h2{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+.sec__head p{margin-top:16px}
+
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.fig{background:var(--white);padding:30px 26px}
+.fig b{display:block;font:600 clamp(1.6rem,3.2vw,2.2rem)/1.1 var(--display);color:var(--glaze)}
+.fig span{display:block;font:400 14px/1.5 var(--body);color:var(--slate);margin-top:10px}
+.disc{font:400 13px/1.6 var(--mono);color:var(--slate);margin-top:16px}
+@media(max-width:760px){.figures{grid-template-columns:1fr}}
+
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px}
+.reason{border-top:2px solid var(--ink);padding-top:18px}
+.reason h3{font-size:1.22rem;margin-bottom:8px}
+.reason p{font-size:.97rem;color:var(--slate);margin:0}
+
+.services{display:grid;gap:18px}
+.svc{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:start;
+  background:var(--white);border:1px solid var(--line);padding:26px clamp(20px,3vw,32px);
+  transition:border-color .18s ease, transform .18s ease}
+.svc:hover{border-color:var(--glaze);transform:translateX(4px)}
+.svc__tile{width:64px;height:64px;background:var(--tile);background-size:32px;border:1px solid var(--line)}
+.svc h3{font-size:1.28rem;margin-bottom:8px}
+.svc p{font-size:.98rem;color:var(--slate);margin:0 0 12px}
+.svc ul{margin:0;padding-inline-start:1.15em;font-size:.94rem;color:var(--slate)}
+.svc li{margin-bottom:5px}
+.svc__tag{font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--saffron);display:block;margin-bottom:9px}
+@media(max-width:640px){.svc{grid-template-columns:1fr}.svc__tile{width:44px;height:44px;background-size:22px}}
+
+.unis{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+.uni{background:var(--white);border:1px solid var(--line);overflow:hidden}
+/* Each .uni__ph holds an original illustration (.uni__art). To use a real
+   photo instead, delete that <svg> and drop in <img class="uni__art" src="…"> */
+.uni__ph{aspect-ratio:4/3;position:relative;overflow:hidden;background:#DCE8EE;
+  display:flex;align-items:flex-end;padding:14px}
+.uni__art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.uni__ph b{position:relative;background:rgba(14,42,71,.82);padding:5px 9px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--saffron)}
+.uni__txt{padding:18px 20px 22px}
+.uni__txt h3{font-size:1.1rem}
+.uni__txt span{display:block;font-size:.88rem;color:var(--slate);margin-top:6px}
+
+.steps{counter-reset:s;display:grid}
+.step{counter-increment:s;display:grid;grid-template-columns:88px 1fr;gap:clamp(16px,3vw,32px);
+  padding:26px 0;border-top:1px solid rgba(255,255,255,.18)}
+.step:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.step::before{content:"0" counter(s);font:500 13px/1 var(--mono);letter-spacing:.1em;color:var(--saffron);padding-top:7px}
+.step h3{font-size:1.24rem;margin-bottom:7px}
+.step p{color:rgba(255,255,255,.76);font-size:.98rem;margin:0;max-width:62ch}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:6px}}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fact{background:var(--white);padding:28px 24px 30px;position:relative}
+.fact b{display:block;font:600 1.85rem/1.15 var(--display);color:var(--glaze);margin-bottom:12px}
+.fact p{font-size:.95rem;color:var(--slate);margin:0}
+.fact::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--saffron);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.fact:hover::after{transform:scaleX(1)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.panel{background:var(--white);border:1px solid var(--line);padding:clamp(24px,4vw,36px)}
+.panel h3{font-size:1.35rem;margin-bottom:14px}
+.panel ul{margin:0;padding-inline-start:1.2em;color:var(--slate);font-size:.98rem}
+.panel li{margin-bottom:10px}
+
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details summary{cursor:pointer;font:600 1.04rem/1.4 var(--body);list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:400 1.4rem/1 var(--mono);color:var(--saffron);flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:14px 0 0;color:var(--slate);font-size:.98rem;max-width:70ch}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.contact h2{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+.chan{display:block;text-decoration:none;color:inherit;border-top:1px solid rgba(255,255,255,.2);padding:20px 0}
+.chan:last-of-type{border-bottom:1px solid rgba(255,255,255,.2)}
+.chan small{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sea);display:block;margin-bottom:9px}
+.chan strong{font:600 clamp(1.02rem,2.3vw,1.35rem)/1.25 var(--display);word-break:break-word;display:block;direction:ltr;unicode-bidi:embed}
+.chan:hover strong{color:var(--saffron)}
+.chan em{font-style:normal;font-size:.9rem;color:rgba(255,255,255,.6);display:block;margin-top:6px}
+.offices{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.offices span{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.3);padding:9px 13px;color:var(--sea)}
+
+.foot{background:var(--white);border-top:1px solid var(--line);padding:44px 0 54px}
+.foot__in{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.foot p{font-size:.86rem;color:var(--slate);max-width:56ch;margin:0}
+.foot__lang{display:flex;gap:14px;font-size:.86rem;flex-wrap:wrap}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="top">
+  <div class="shell top__in">
+    <a class="mark" href="#top" aria-label="ABD Global Consulting">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#0E2A47" stroke-width="1.6" opacity=".5"/>
+  <path d="M9.26,41.53 A54,54 0 0 1 110.74,41.53" fill="none" stroke="#E0A03A" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="#2C6E9B" stroke-width="2.6" opacity=".6">
+    <path d="M24,24 H96 V96 H24 Z"/>
+    <path d="M60,9.1 L110.9,60 L60,110.9 L9.1,60 Z"/>
+  </g>
+  <path d="M60,60 L60.0,50.0 L79.09,40.91 Z" fill="#2C6E9B"/><path d="M60,60 L79.09,40.91 L70.0,60.0 Z" fill="#8FC0D0"/><path d="M60,60 L70.0,60.0 L79.09,79.09 Z" fill="#2C6E9B"/><path d="M60,60 L79.09,79.09 L60.0,70.0 Z" fill="#8FC0D0"/><path d="M60,60 L60.0,70.0 L40.91,79.09 Z" fill="#2C6E9B"/><path d="M60,60 L40.91,79.09 L50.0,60.0 Z" fill="#8FC0D0"/><path d="M60,60 L50.0,60.0 L40.91,40.91 Z" fill="#2C6E9B"/><path d="M60,60 L40.91,40.91 L60.0,50.0 Z" fill="#8FC0D0"/><path d="M60,60 L69.9,50.1 L102.0,60.0 Z" fill="#0E2A47"/><path d="M60,60 L102.0,60.0 L69.9,69.9 Z" fill="#2C6E9B"/><path d="M60,60 L69.9,69.9 L60.0,102.0 Z" fill="#0E2A47"/><path d="M60,60 L60.0,102.0 L50.1,69.9 Z" fill="#2C6E9B"/><path d="M60,60 L50.1,69.9 L18.0,60.0 Z" fill="#0E2A47"/><path d="M60,60 L18.0,60.0 L50.1,50.1 Z" fill="#2C6E9B"/><path d="M60,60 L50.1,50.1 L60.0,18.0 Z" fill="#E0A03A"/><path d="M60,60 L60.0,18.0 L69.9,50.1 Z" fill="#0E2A47"/>
+  <circle cx="60" cy="60" r="7.5" fill="#EFF3F6" stroke="#0E2A47" stroke-width="3"/>
+  <circle cx="60" cy="60" r="2.2" fill="#0E2A47"/>
+      </svg>
+      <span>
+        <span class="mark__name">ABD<em> GLOBAL CONSULTING</em></span>
+        <span class="mark__sub" data-i18n="brand.sub">Degrees in Portugal, taught in English</span>
+      </span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#why" data-i18n="nav.why">Why Portugal</a>
+      <a href="#services" data-i18n="nav.services">What we do</a>
+      <a href="#unis" data-i18n="nav.unis">Universities</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" data-lang="ar" aria-pressed="false">ع</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="shell hero__in">
+    <div>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Tunisia · Algeria · Morocco</p>
+      <h1><span data-i18n="hero.h1a">Studying in Portugal is</span> <em data-i18n="hero.h1b">easier than you think</em></h1>
+      <p data-i18n="hero.p">You do not need Portuguese, a fortune, or a cousin in Lisbon. The degrees are taught in English. What you need is the right documents, in the right order, before the right deadline — and that is the job we do.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#contact" data-i18n="hero.cta1">Check if you qualify — free</a>
+        <a class="btn btn--onDark" href="#how" data-i18n="hero.cta2">See the six steps</a>
+      </div>
+      <p class="hero__note" data-i18n="hero.note">Talk to us in Arabic, French, English or Portuguese.</p>
+    </div>
+    <div class="wall" aria-hidden="true"></div>
+  </div>
+</section>
+<div class="calcada" aria-hidden="true"></div>
+
+<!-- ============ FIGURES ============ -->
+<section class="sec sec--white">
+  <div class="shell">
+    <div class="figures">
+      <div class="fig"><b data-i18n="fig1.n">€1,500–€9,000</b><span data-i18n="fig1.t">Typical yearly tuition for a non-EU student on an English-taught programme. Public universities and polytechnics sit at the lower end; private institutions higher.</span></div>
+      <div class="fig"><b data-i18n="fig2.n">€600–€900</b><span data-i18n="fig2.t">Monthly living budget in cities like Coimbra, Braga, Aveiro or Leiria — less than most of Western Europe.</span></div>
+      <div class="fig"><b data-i18n="fig3.n">1h45–2h45</b><span data-i18n="fig3.t">Direct flight time from Casablanca, Algiers or Tunis to Lisbon. Close enough to go home for Eid.</span></div>
+    </div>
+    <p class="disc" data-i18n="fig.disc">Indicative 2025/26 figures. Fees are set course by course by each institution — we confirm the exact amount for your shortlist before you apply.</p>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="sec" id="why">
+  <div class="shell">
+    <div class="sec__head">
+      <p class="eyebrow" data-i18n="why.eyebrow">Why Portugal</p>
+      <h2 data-i18n="why.h2">A country that is used to us</h2>
+      <p class="lede" data-i18n="why.p">Portugal has spent eight centuries in conversation with North Africa. That is not a slogan — you can hear it in the language and see it on the walls.</p>
+    </div>
+    <div class="reasons">
+      <div class="reason"><h3 data-i18n="why.1h">Degrees that travel</h3><p data-i18n="why.1p">Portuguese degrees are Bologna-compliant, so they are read and recognised across all 27 EU countries and far beyond.</p></div>
+      <div class="reason"><h3 data-i18n="why.2h">Taught in English</h3><p data-i18n="why.2p">Every programme we place students in — bachelor's and master's alike — is taught entirely in English. You need no Portuguese to study, to enrol, or to apply for the visa.</p></div>
+      <div class="reason"><h3 data-i18n="why.3h">Calm and affordable</h3><p data-i18n="why.3p">Portugal is consistently ranked among the ten most peaceful countries in the world, and remains one of the cheaper places to be a student in Western Europe.</p></div>
+      <div class="reason"><h3 data-i18n="why.4h">You will not feel foreign</h3><p data-i18n="why.4p">Mosques, halal butchers and North African grocers are ordinary in Lisbon and Porto. Lisbon's Central Mosque has been open since 1985.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec sec--white" id="services">
+  <div class="shell">
+    <div class="sec__head">
+      <p class="eyebrow" data-i18n="svc.eyebrow">What we do</p>
+      <h2 data-i18n="svc.h2">Four packages, one file</h2>
+      <p class="lede" data-i18n="svc.p">Most applications fail on paperwork, not on grades. Take one package or the whole path — the file stays with the same adviser from first call to first semester.</p>
+    </div>
+    <div class="services">
+      <article class="svc"><span class="svc__tile" aria-hidden="true"></span><div>
+        <span class="svc__tag" data-i18n="svc.1tag">Package 01 · Free first assessment</span>
+        <h3 data-i18n="svc.1h">Eligibility &amp; course match</h3>
+        <p data-i18n="svc.1p">A 30-minute call, then a written report: what your baccalauréat or existing degree is worth in Portugal, and a shortlist of five to eight realistic programmes with their real fees and deadlines.</p>
+        <ul><li data-i18n="svc.1l1">Diploma and transcript review</li><li data-i18n="svc.1l2">Budget plan, tuition plus living costs</li><li data-i18n="svc.1l3">Honest answer if the timing is wrong for this intake</li></ul>
+      </div></article>
+
+      <article class="svc"><span class="svc__tile" aria-hidden="true"></span><div>
+        <span class="svc__tag" data-i18n="svc.2tag">Package 02 · Admission</span>
+        <h3 data-i18n="svc.2h">Application &amp; diploma recognition</h3>
+        <p data-i18n="svc.2p">We build and submit the file. Bachelor's applications go through the Concurso Especial para Estudante Internacional; master's and doctoral applications go directly to the faculty.</p>
+        <ul><li data-i18n="svc.2l1">Secondary diploma equivalence with DGES</li><li data-i18n="svc.2l2">Hague Apostille and sworn translation of every document</li><li data-i18n="svc.2l3">Motivation letter and CV in English</li><li data-i18n="svc.2l4">Deadline tracking across every institution on your list</li></ul>
+      </div></article>
+
+      <article class="svc"><span class="svc__tile" aria-hidden="true"></span><div>
+        <span class="svc__tag" data-i18n="svc.3tag">Package 03 · Visa</span>
+        <h3 data-i18n="svc.3h">Study visa file</h3>
+        <p data-i18n="svc.3p">Once you hold an acceptance letter, we prepare the residence visa for study at the Portuguese consulate — the document set, the appointment, and the interview.</p>
+        <ul><li data-i18n="svc.3l1">Complete checklist, checked twice before submission</li><li data-i18n="svc.3l2">Proof of means, accommodation and health insurance</li><li data-i18n="svc.3l3">Consulate appointment booking and mock interview</li><li data-i18n="svc.3l4">Support if the consulate asks for more documents</li></ul>
+      </div></article>
+
+      <article class="svc"><span class="svc__tile" aria-hidden="true"></span><div>
+        <span class="svc__tag" data-i18n="svc.4tag">Package 04 · Arrival</span>
+        <h3 data-i18n="svc.4h">Your first ninety days</h3>
+        <p data-i18n="svc.4p">Landing is not the end of the paperwork. We stay with you through the administrative steps that turn a visa into a settled student life.</p>
+        <ul><li data-i18n="svc.4l1">AIMA appointment for your residence permit</li><li data-i18n="svc.4l2">NIF tax number, bank account, health centre registration</li><li data-i18n="svc.4l3">Enrolment day at the university, in person or online</li><li data-i18n="svc.4l4">Room or residence hall search before you fly</li></ul>
+      </div></article>
+
+      <article class="svc"><span class="svc__tile" aria-hidden="true"></span><div>
+        <span class="svc__tag" data-i18n="svc.5tag">Add-on · Language</span>
+        <h3 data-i18n="svc.5h">English preparation track</h3>
+        <p data-i18n="svc.5p">Your degree is in English, so your English is what the university and the consulate will look at. Online evening classes, built around the application calendar rather than a generic syllabus.</p>
+        <ul><li data-i18n="svc.5l1">Academic English from B1 upwards, in groups of six</li><li data-i18n="svc.5l2">IELTS and TOEFL preparation, with mock exams</li><li data-i18n="svc.5l3">Optional: survival Portuguese for daily life, four weeks</li></ul>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNIVERSITIES ============ -->
+<section class="sec" id="unis">
+  <div class="shell">
+    <div class="sec__head">
+      <p class="eyebrow" data-i18n="uni.eyebrow">Where you could study</p>
+      <h2 data-i18n="uni.h2">Institutions we apply to</h2>
+      <p class="lede" data-i18n="uni.p">We shortlist only programmes taught in English — across public universities, polytechnics and private institutions. These are among the ones our students most often join.</p>
+    </div>
+    <div class="unis">
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="318" cy="72" r="30" fill="#E0A03A"/><path d="M0,300 V238 Q110,198 400,226 V300 Z" fill="#8FC0D0"/><rect x="56" y="176" width="176" height="60" fill="#0E2A47"/><rect x="238" y="98" width="46" height="138" fill="#0E2A47"/><path d="M238,98 L261,66 L284,98 Z" fill="#0E2A47"/><circle cx="261" cy="57" r="5" fill="#E0A03A"/><rect x="252" y="114" width="18" height="24" rx="9" fill="#DCE8EE"/><circle cx="261" cy="164" r="9" fill="#E0A03A"/><rect x="284" y="202" width="62" height="34" fill="#0E2A47"/><g fill="#DCE8EE"><rect x="70" y="192" width="12" height="20"/><rect x="94" y="192" width="12" height="20"/><rect x="118" y="192" width="12" height="20"/><rect x="142" y="192" width="12" height="20"/><rect x="166" y="192" width="12" height="20"/><rect x="190" y="192" width="12" height="20"/></g><circle cx="28" cy="246" r="19" fill="#0E2A47"/><rect x="25" y="252" width="6" height="42" fill="#0E2A47"/><circle cx="372" cy="252" r="15" fill="#0E2A47"/><rect x="369" y="256" width="6" height="36" fill="#0E2A47"/></svg><b data-i18n="uni.1c">Coimbra</b></div><div class="uni__txt"><h3>Universidade de Coimbra</h3><span data-i18n="uni.1s">Founded 1290. A UNESCO World Heritage site and the country's classic student city.</span></div></article>
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="74" cy="62" r="26" fill="#E0A03A"/><rect y="240" width="400" height="60" fill="#8FC0D0"/><rect x="46" y="128" width="308" height="112" fill="#0E2A47"/><path d="M156,128 L200,100 L244,128 Z" fill="#0E2A47"/><g fill="#DCE8EE"><rect x="62" y="152" width="14" height="78"/><rect x="100" y="152" width="14" height="78"/><rect x="138" y="152" width="14" height="78"/><rect x="176" y="152" width="14" height="78"/><rect x="214" y="152" width="14" height="78"/><rect x="252" y="152" width="14" height="78"/><rect x="290" y="152" width="14" height="78"/><rect x="328" y="152" width="14" height="78"/></g><rect x="192" y="196" width="16" height="44" fill="#E0A03A"/><rect x="28" y="240" width="344" height="9" fill="#0E2A47"/><rect x="12" y="249" width="376" height="9" fill="#0E2A47"/></svg><b data-i18n="uni.2c">Lisbon</b></div><div class="uni__txt"><h3>Universidade de Lisboa</h3><span data-i18n="uni.2s">The largest university in Portugal, with the widest choice of faculties and English-taught master's.</span></div></article>
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="58" cy="58" r="24" fill="#E0A03A"/><rect x="292" y="44" width="30" height="146" fill="#0E2A47"/><path d="M292,44 L307,18 L322,44 Z" fill="#0E2A47"/><rect x="298" y="70" width="18" height="22" rx="9" fill="#DCE8EE"/><g fill="#0E2A47"><rect x="336" y="150" width="26" height="42"/><rect x="368" y="164" width="24" height="28"/><rect x="10" y="158" width="24" height="34"/></g><rect y="212" width="400" height="88" fill="#8FC0D0"/><path d="M18,212 Q200,44 382,212" fill="none" stroke="#0E2A47" stroke-width="11"/><rect y="148" width="400" height="11" fill="#0E2A47"/><g stroke="#0E2A47" stroke-width="4"><path d="M140,137 V148 M170,130 V148 M200,128 V148 M230,130 V148 M260,137 V148"/><path d="M60,159 V178 M340,159 V178"/></g><g stroke="#EFF3F6" stroke-width="3" opacity=".7"><path d="M40,246 h56 M130,262 h70 M250,244 h60 M300,272 h64"/></g></svg><b data-i18n="uni.3c">Porto</b></div><div class="uni__txt"><h3>Universidade do Porto</h3><span data-i18n="uni.3s">Strong in engineering, medicine and management, in a city students rarely want to leave.</span></div></article>
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="336" cy="60" r="22" fill="#E0A03A"/><rect y="252" width="400" height="48" fill="#8FC0D0"/><rect x="52" y="122" width="86" height="130" fill="#0E2A47"/><rect x="152" y="72" width="96" height="180" fill="#0E2A47"/><rect x="262" y="150" width="82" height="102" fill="#0E2A47"/><g fill="#DCE8EE"><rect x="62" y="136" width="14" height="10"/><rect x="62" y="158" width="14" height="10"/><rect x="62" y="180" width="14" height="10"/><rect x="62" y="202" width="14" height="10"/><rect x="62" y="224" width="14" height="10"/><rect x="88" y="136" width="14" height="10"/><rect x="88" y="158" width="14" height="10"/><rect x="88" y="180" width="14" height="10"/><rect x="88" y="202" width="14" height="10"/><rect x="88" y="224" width="14" height="10"/><rect x="114" y="136" width="14" height="10"/><rect x="114" y="158" width="14" height="10"/><rect x="114" y="180" width="14" height="10"/><rect x="114" y="202" width="14" height="10"/><rect x="114" y="224" width="14" height="10"/></g><g fill="#DCE8EE"><rect x="162" y="88" width="14" height="10"/><rect x="162" y="110" width="14" height="10"/><rect x="162" y="132" width="14" height="10"/><rect x="162" y="154" width="14" height="10"/><rect x="162" y="176" width="14" height="10"/><rect x="162" y="198" width="14" height="10"/><rect x="162" y="220" width="14" height="10"/><rect x="184" y="88" width="14" height="10"/><rect x="184" y="110" width="14" height="10"/><rect x="184" y="132" width="14" height="10"/><rect x="184" y="154" width="14" height="10"/><rect x="184" y="176" width="14" height="10"/><rect x="184" y="198" width="14" height="10"/><rect x="184" y="220" width="14" height="10"/><rect x="206" y="88" width="14" height="10"/><rect x="206" y="110" width="14" height="10"/><rect x="206" y="132" width="14" height="10"/><rect x="206" y="154" width="14" height="10"/><rect x="206" y="176" width="14" height="10"/><rect x="206" y="198" width="14" height="10"/><rect x="206" y="220" width="14" height="10"/><rect x="228" y="88" width="14" height="10"/><rect x="228" y="110" width="14" height="10"/><rect x="228" y="132" width="14" height="10"/><rect x="228" y="154" width="14" height="10"/><rect x="228" y="176" width="14" height="10"/><rect x="228" y="198" width="14" height="10"/><rect x="228" y="220" width="14" height="10"/></g><g fill="#DCE8EE"><rect x="272" y="164" width="14" height="10"/><rect x="272" y="186" width="14" height="10"/><rect x="272" y="208" width="14" height="10"/><rect x="272" y="230" width="14" height="10"/><rect x="298" y="164" width="14" height="10"/><rect x="298" y="186" width="14" height="10"/><rect x="298" y="208" width="14" height="10"/><rect x="298" y="230" width="14" height="10"/><rect x="324" y="164" width="14" height="10"/><rect x="324" y="186" width="14" height="10"/><rect x="324" y="208" width="14" height="10"/><rect x="324" y="230" width="14" height="10"/></g><rect x="184" y="88" width="14" height="10" fill="#E0A03A"/><rect x="206" y="176" width="14" height="10" fill="#E0A03A"/><rect x="288" y="186" width="14" height="10" fill="#E0A03A"/><g fill="#0E2A47"><circle cx="376" cy="236" r="14"/><rect x="373" y="240" width="6" height="24"/><circle cx="26" cy="240" r="12"/><rect x="23" y="244" width="6" height="20"/></g></svg><b data-i18n="uni.4c">Lisbon</b></div><div class="uni__txt"><h3>Universidade NOVA de Lisboa</h3><span data-i18n="uni.4s">Modern and international, well known for economics, IT and public health.</span></div></article>
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="322" cy="70" r="27" fill="#E0A03A"/><g fill="#0E2A47"><path d="M40,180 V150 L62,132 L84,150 V180 Z"/><path d="M96,180 V158 L114,142 L132,158 V180 Z"/><path d="M236,180 V152 L256,134 L276,152 V180 Z"/></g><g fill="#E0A03A"><rect x="46" y="160" width="32" height="5"/><rect x="102" y="166" width="24" height="5"/><rect x="242" y="162" width="28" height="5"/></g><rect y="180" width="400" height="120" fill="#8FC0D0"/><path d="M96,232 C86,200 100,166 130,156 C114,180 112,208 130,224 Z" fill="#0E2A47"/><path d="M96,230 Q104,246 132,248 L286,248 Q308,246 312,228 L312,222 L130,222 Q106,222 96,230 Z" fill="#0E2A47"/><rect x="132" y="228" width="168" height="6" fill="#E0A03A"/><g stroke="#EFF3F6" stroke-width="3" opacity=".75"><path d="M40,268 h72 M150,276 h96 M282,266 h68 M60,204 h44 M330,208 h44"/></g></svg><b data-i18n="uni.5c">Aveiro</b></div><div class="uni__txt"><h3>Universidade de Aveiro</h3><span data-i18n="uni.5s">A compact campus by the lagoon, with a reputation in telecoms and materials engineering.</span></div></article>
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="332" cy="64" r="25" fill="#E0A03A"/><path d="M0,300 V252 Q200,214 400,244 V300 Z" fill="#8FC0D0"/><rect x="126" y="98" width="36" height="140" fill="#0E2A47"/><rect x="238" y="98" width="36" height="140" fill="#0E2A47"/><path d="M126,98 L144,66 L162,98 Z" fill="#0E2A47"/><path d="M238,98 L256,66 L274,98 Z" fill="#0E2A47"/><rect x="162" y="134" width="76" height="104" fill="#0E2A47"/><path d="M162,134 L200,106 L238,134 Z" fill="#0E2A47"/><rect x="197" y="84" width="6" height="24" fill="#E0A03A"/><rect x="190" y="91" width="20" height="6" fill="#E0A03A"/><g fill="#DCE8EE"><rect x="136" y="114" width="16" height="24" rx="8"/><rect x="248" y="114" width="16" height="24" rx="8"/></g><rect x="192" y="206" width="16" height="32" fill="#E0A03A"/><g fill="#0E2A47"><rect x="150" y="240" width="100" height="7"/><rect x="138" y="252" width="124" height="7"/><rect x="124" y="264" width="152" height="7"/><rect x="108" y="276" width="184" height="7"/><rect x="90" y="288" width="220" height="7"/></g></svg><b data-i18n="uni.6c">Braga</b></div><div class="uni__txt"><h3>Universidade do Minho</h3><span data-i18n="uni.6s">Two campuses in the green north, with some of the country's lowest living costs.</span></div></article>
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="286" cy="80" r="34" fill="#E0A03A"/><g stroke="#0E2A47" stroke-width="3" fill="none"><path d="M150,74 q9,-9 18,0"/><path d="M182,96 q8,-8 16,0"/></g><rect y="196" width="400" height="104" fill="#8FC0D0"/><path fill-rule="evenodd" fill="#0E2A47" d="M14,300 V152 Q28,110 74,108 Q120,110 134,152 V300 Z M50,300 V216 Q58,190 76,190 Q94,190 100,216 V300 Z"/><path d="M298,300 V208 Q320,174 346,208 V300 Z" fill="#0E2A47"/><path d="M356,300 V236 Q370,216 384,236 V300 Z" fill="#0E2A47"/><g stroke="#EFF3F6" stroke-width="3" opacity=".8"><path d="M160,224 h64 M232,250 h84 M150,274 h108 M280,232 h44"/></g></svg><b data-i18n="uni.7c">Faro</b></div><div class="uni__txt"><h3>Universidade do Algarve</h3><span data-i18n="uni.7s">The closest Portuguese university to North Africa, strong in tourism and marine sciences.</span></div></article>
+      <article class="uni"><div class="uni__ph"><svg class="uni__art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#DCE8EE"/><circle cx="68" cy="64" r="24" fill="#E0A03A"/><path d="M0,300 V254 Q160,208 400,242 V300 Z" fill="#8FC0D0"/><rect x="232" y="122" width="58" height="116" fill="#0E2A47"/><g fill="#0E2A47"><rect x="232" y="110" width="10" height="12"/><rect x="248" y="110" width="10" height="12"/><rect x="264" y="110" width="10" height="12"/><rect x="280" y="110" width="10" height="12"/></g><rect x="96" y="170" width="140" height="68" fill="#0E2A47"/><g fill="#0E2A47"><rect x="96" y="158" width="10" height="12"/><rect x="112" y="158" width="10" height="12"/><rect x="128" y="158" width="10" height="12"/><rect x="144" y="158" width="10" height="12"/><rect x="160" y="158" width="10" height="12"/><rect x="176" y="158" width="10" height="12"/><rect x="192" y="158" width="10" height="12"/><rect x="208" y="158" width="10" height="12"/><rect x="224" y="158" width="10" height="12"/></g><g fill="#DCE8EE"><rect x="112" y="192" width="16" height="28" rx="8"/><rect x="142" y="192" width="16" height="28" rx="8"/><rect x="172" y="192" width="16" height="28" rx="8"/><rect x="202" y="192" width="16" height="28" rx="8"/></g><rect x="248" y="150" width="16" height="24" rx="8" fill="#DCE8EE"/><rect x="258" y="82" width="4" height="30" fill="#0E2A47"/><path d="M262,84 L292,92 L262,100 Z" fill="#E0A03A"/><path d="M76,238 H302 L282,266 H96 Z" fill="#0E2A47" opacity=".5"/><circle cx="40" cy="252" r="16" fill="#0E2A47"/><rect x="37" y="256" width="6" height="38" fill="#0E2A47"/></svg><b data-i18n="uni.8c">Leiria</b></div><div class="uni__txt"><h3>Politécnico de Leiria</h3><span data-i18n="uni.8s">A polytechnic route: practical, employment-focused degrees at lower tuition.</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sec sec--ink" id="how">
+  <div class="shell">
+    <div class="sec__head">
+      <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+      <h2 data-i18n="how.h2">Six steps, roughly eight months</h2>
+      <p class="lede" data-i18n="how.p">Every intake follows the same order. Skip a step and the next one blocks — which is the single most common reason a good candidate loses a year.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h3 data-i18n="how.1h">Assessment</h3><p data-i18n="how.1p">We read your diploma, grades and budget and tell you plainly which programmes are realistic — and which are not.</p></div></div>
+      <div class="step"><div><h3 data-i18n="how.2h">Documents</h3><p data-i18n="how.2p">Transcripts, translations, the Hague Apostille on every original, and the equivalence of your secondary diploma. Since 9 July 2026 Algeria issues apostilles as well, so Tunisia, Algeria and Morocco are all covered — one certificate instead of consular legalisation. This is the slowest part, so it starts first.</p></div></div>
+      <div class="step"><div><h3 data-i18n="how.3h">Application</h3><p data-i18n="how.3p">We submit to several institutions in parallel, through the international student route or directly to the faculty.</p></div></div>
+      <div class="step"><div><h3 data-i18n="how.4h">Acceptance</h3><p data-i18n="how.4p">You choose between the offers, pay the enrolment fee and receive the acceptance letter the consulate will ask to see.</p></div></div>
+      <div class="step"><div><h3 data-i18n="how.5h">Visa</h3><p data-i18n="how.5p">The residence visa for study, applied for at the Portuguese consulate serving your country, with accommodation and insurance in place.</p></div></div>
+      <div class="step"><div><h3 data-i18n="how.6h">Arrival</h3><p data-i18n="how.6p">Enrolment, AIMA appointment, tax number, bank account. Within three months you are a registered student living legally in Portugal.</p></div></div>
+    </div>
+    <p style="margin-top:34px"><a class="btn btn--gold" href="#contact" data-i18n="how.cta">Start with step one</a></p>
+  </div>
+</section>
+
+<!-- ============ STATUS + FAQ ============ -->
+<section class="sec sec--white">
+  <div class="shell two">
+    <div>
+      <p class="eyebrow" data-i18n="st.eyebrow">Your status</p>
+      <h2 data-i18n="st.h2">What a student actually holds in Portugal</h2>
+      <p class="lede" style="margin:16px 0 24px" data-i18n="st.p">Being enrolled is not an informal arrangement. It comes with a defined legal status, and it is worth understanding it before you apply.</p>
+      <div class="panel">
+        <h3 data-i18n="st.ph">The facts, plainly</h3>
+        <ul>
+          <li data-i18n="st.l1">A study visa is converted, after arrival, into a residence permit for study issued by AIMA — a physical card, renewable each year while you stay enrolled.</li>
+          <li data-i18n="st.l2">Holders may work part-time alongside their studies, within the limits set by law.</li>
+          <li data-i18n="st.l3">The permit allows short-stay travel in the Schengen area.</li>
+          <li data-i18n="st.l4">After graduating there are legal routes to remain — including a job-search period and a change of permit type for work or research.</li>
+          <li data-i18n="st.l5">Years spent legally in Portugal count towards long-term residence. Rules change, so we point you to the current text rather than a rumour.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
+      <h2 style="margin-bottom:14px" data-i18n="faq.h2">Asked on every first call</h2>
+      <details><summary data-i18n="faq.1q">Do I need to speak Portuguese?</summary><p data-i18n="faq.1a">No. The bachelor's and master's programmes we work with are taught entirely in English, and the visa does not require Portuguese either. What you will need is proof of English — usually IELTS, TOEFL or an equivalent the institution accepts. Some Portuguese helps once you are living there, and we teach it, but it is never a condition of admission.</p></details>
+      <details><summary data-i18n="faq.2q">Are my baccalauréat grades good enough?</summary><p data-i18n="faq.2a">Each institution sets its own entry rules for international candidates, and some courses are far more competitive than others. We tell you where your grades land before you spend anything on translations.</p></details>
+      <details><summary data-i18n="faq.3q">How much money must I show for the visa?</summary><p data-i18n="faq.3a">The consulate asks for proof that you can support yourself for the year, benchmarked to the Portuguese minimum wage, plus paid accommodation and insurance. We give you the current figure and the accepted formats.</p></details>
+      <details><summary data-i18n="faq.4q">Can I work while studying?</summary><p data-i18n="faq.4a">Yes, part-time, within the legal limits. Treat it as help with expenses rather than a way to fund the whole year.</p></details>
+      <details><summary data-i18n="faq.5q">Can my spouse or children come?</summary><p data-i18n="faq.5a">Family reunification exists for residence permit holders, with its own conditions on income and housing. Raise it in the first call so we plan for it from the start.</p></details>
+      <details><summary data-i18n="faq.6q">What does ABD Global Consulting cost?</summary><p data-i18n="faq.6a">The first assessment is free. Each package is a fixed fee, quoted in writing before we begin, with no percentage of anything. We do not promise visas — no one honestly can — we prepare files that hold up.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section class="sec">
+  <div class="shell">
+    <div class="sec__head">
+      <p class="eyebrow" data-i18n="fct.eyebrow">Six things worth knowing</p>
+      <h2 data-i18n="fct.h2">Portugal, in pieces</h2>
+    </div>
+    <div class="facts">
+      <div class="fact"><b data-i18n="fct.1n">1290</b><p data-i18n="fct.1">The year Coimbra was founded. It is one of the oldest universities in the world still teaching today, and a UNESCO World Heritage site since 2013.</p></div>
+      <div class="fact"><b data-i18n="fct.2n">az-zulayj</b><p data-i18n="fct.2">The Arabic root of <em>azulejo</em>, Portugal's famous painted tile. The country's most recognisable craft carries an Arabic name — and the geometry that goes with it.</p></div>
+      <div class="fact"><b data-i18n="fct.3n">~800</b><p data-i18n="fct.3">Everyday Portuguese words of Arabic origin: azeite, açúcar, alface, almofada, alfaiate. You already know more Portuguese than you think.</p></div>
+      <div class="fact"><b data-i18n="fct.4n">Top 10</b><p data-i18n="fct.4">Portugal's usual place in the Global Peace Index, year after year.</p></div>
+      <div class="fact"><b data-i18n="fct.5n">1985</b><p data-i18n="fct.5">The year Lisbon's Central Mosque opened. Prayer spaces and halal food are unremarkable in the larger cities.</p></div>
+      <div class="fact"><b data-i18n="fct.6n">2 h</b><p data-i18n="fct.6">Roughly how long a direct flight home takes. Portugal is the corner of Europe closest to the Maghreb.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec sec--ink" id="contact">
+  <div class="shell contact">
+    <div>
+      <p class="eyebrow" data-i18n="ct.eyebrow">Contact</p>
+      <h2 data-i18n="ct.h2">Send us your diploma. We will tell you where it can take you.</h2>
+      <p class="lede" style="margin-top:18px" data-i18n="ct.p">Message us with your name, country, diploma and the field you want to study. The first assessment costs nothing and takes about a week.</p>
+      <div class="offices">
+        <span data-i18n="ct.o1">Tunis</span><span data-i18n="ct.o2">Algiers</span>
+        <span data-i18n="ct.o3">Casablanca</span><span data-i18n="ct.o4">Lisbon</span>
+      </div>
+    </div>
+    <div>
+      <a class="chan" href="https://wa.me/351918504870">
+        <small data-i18n="ct.wa">WhatsApp — fastest reply</small>
+        <strong>+351 918 504 870</strong>
+        <em data-i18n="ct.wat">Voice notes welcome, in Arabic or French.</em>
+      </a>
+      <a class="chan" href="tel:+351918504870">
+        <small data-i18n="ct.tel">Phone</small>
+        <strong>+351 918 504 870</strong>
+        <em data-i18n="ct.telt">Monday to Friday, 9:00–18:00 (Lisbon time).</em>
+      </a>
+      <a class="chan" href="mailto:abdstudy133@gmail.com">
+        <small data-i18n="ct.em">Email</small>
+        <strong>abdstudy133@gmail.com</strong>
+        <em data-i18n="ct.emt">Attach your diploma and transcript as PDF.</em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="shell foot__in">
+    <div>
+      <p style="font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:10px;letter-spacing:.05em">ABD Global Consulting</p>
+      <p data-i18n="ft.disc">ABD Global Consulting is an independent education consultancy. We are not a university, a consulate or a government body, and we cannot guarantee an admission or a visa decision. Fees, deadlines and immigration rules are set by the Portuguese authorities and by each institution, and change without notice — we always point you to the official source.</p>
+    </div>
+    <div class="foot__lang">
+      <a href="#" data-lang="en">English</a>
+      <a href="#" data-lang="fr">Français</a>
+      <a href="#" data-lang="pt">Português</a>
+      <a href="#" data-lang="ar">العربية</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- lay the azulejo wall ---------- */
+const wall = document.querySelector('.wall');
+for (let i = 0; i < 16; i++) {
+  const t = document.createElement('span');
+  t.style.animationDelay = (i * 55) + 'ms';
+  wall.appendChild(t);
+}
+
+/* ---------- translations ---------- */
+const DICT = {
+
+fr: {
+"brand.sub":"Des diplômes au Portugal, enseignés en anglais",
+"nav.why":"Pourquoi le Portugal","nav.services":"Nos services","nav.unis":"Universités","nav.how":"Comment ça marche","nav.contact":"Contact",
+"hero.eyebrow":"Tunisie · Algérie · Maroc","hero.h1a":"Étudier au Portugal est","hero.h1b":"plus simple qu'on ne le croit",
+"hero.p":"Pas besoin de portugais, ni d'une fortune, ni d'un cousin à Lisbonne. Les diplômes sont enseignés en anglais. Ce qu'il faut, ce sont les bons documents, dans le bon ordre, avant la bonne date limite — et c'est notre métier.",
+"hero.cta1":"Vérifiez votre éligibilité — gratuit","hero.cta2":"Voir les six étapes","hero.note":"Nous vous répondons en arabe, français, anglais ou portugais.",
+"fig1.n":"1 500–9 000 €","fig1.t":"Frais de scolarité annuels courants pour un étudiant hors UE dans un cursus enseigné en anglais. Les universités et polytechniques publiques sont les moins chères ; le privé est plus élevé.",
+"fig2.n":"600–900 €","fig2.t":"Budget mensuel de vie à Coimbra, Braga, Aveiro ou Leiria — moins que dans la plupart des pays d'Europe de l'Ouest.",
+"fig3.n":"1h45–2h45","fig3.t":"Durée d'un vol direct depuis Casablanca, Alger ou Tunis vers Lisbonne. Assez proche pour rentrer à l'Aïd.",
+"fig.disc":"Chiffres indicatifs 2025/26. Les frais sont fixés cursus par cursus par chaque établissement — nous confirmons le montant exact de votre sélection avant toute candidature.",
+"why.eyebrow":"Pourquoi le Portugal","why.h2":"Un pays qui nous connaît déjà",
+"why.p":"Le Portugal dialogue avec l'Afrique du Nord depuis huit siècles. Ce n'est pas un slogan : on l'entend dans la langue et on le voit sur les murs.",
+"why.1h":"Des diplômes qui voyagent","why.1p":"Les diplômes portugais suivent le processus de Bologne : ils sont lus et reconnus dans les 27 pays de l'UE et bien au-delà.",
+"why.2h":"Enseignement en anglais","why.2p":"Tous les cursus que nous proposons — licence comme master — sont entièrement enseignés en anglais. Le portugais n'est nécessaire ni pour étudier, ni pour s'inscrire, ni pour le visa.",
+"why.3h":"Calme et abordable","why.3p":"Le Portugal figure régulièrement parmi les dix pays les plus pacifiques du monde, et reste l'un des moins chers d'Europe de l'Ouest pour un étudiant.",
+"why.4h":"Vous ne serez pas dépaysé","why.4p":"Mosquées, boucheries halal et épiceries maghrébines sont banales à Lisbonne et Porto. La Mosquée centrale de Lisbonne est ouverte depuis 1985.",
+"svc.eyebrow":"Nos services","svc.h2":"Quatre formules, un seul dossier",
+"svc.p":"La plupart des candidatures échouent sur la paperasse, pas sur les notes. Prenez une formule ou tout le parcours — le même conseiller suit votre dossier du premier appel au premier semestre.",
+"svc.1tag":"Formule 01 · Premier bilan gratuit","svc.1h":"Éligibilité et choix de cursus",
+"svc.1p":"Un appel de 30 minutes, puis un rapport écrit : ce que vaut votre baccalauréat ou votre diplôme au Portugal, et une sélection de cinq à huit programmes réalistes avec leurs frais et dates réels.",
+"svc.1l1":"Analyse du diplôme et des relevés de notes","svc.1l2":"Plan budgétaire : scolarité et vie courante","svc.1l3":"Une réponse franche si le calendrier ne convient pas à cette rentrée",
+"svc.2tag":"Formule 02 · Admission","svc.2h":"Candidature et reconnaissance du diplôme",
+"svc.2p":"Nous constituons et déposons le dossier. Les licences passent par le Concurso Especial para Estudante Internacional ; les masters et doctorats vont directement à la faculté.",
+"svc.2l1":"Équivalence du diplôme du secondaire auprès de la DGES","svc.2l2":"Apostille de La Haye et traduction assermentée des pièces","svc.2l3":"Lettre de motivation et CV en anglais","svc.2l4":"Suivi des dates limites de chaque établissement",
+"svc.3tag":"Formule 03 · Visa","svc.3h":"Dossier de visa d'études",
+"svc.3p":"Une fois la lettre d'admission obtenue, nous préparons le visa de résidence pour études auprès du consulat du Portugal : les pièces, le rendez-vous et l'entretien.",
+"svc.3l1":"Liste complète des pièces, vérifiée deux fois avant dépôt","svc.3l2":"Preuve de ressources, logement et assurance santé","svc.3l3":"Prise de rendez-vous consulaire et entretien blanc","svc.3l4":"Accompagnement si le consulat demande des pièces complémentaires",
+"svc.4tag":"Formule 04 · Arrivée","svc.4h":"Vos quatre-vingt-dix premiers jours",
+"svc.4p":"L'atterrissage ne clôt pas la paperasse. Nous restons avec vous pour les démarches qui transforment un visa en vie étudiante installée.",
+"svc.4l1":"Rendez-vous AIMA pour le titre de séjour","svc.4l2":"Numéro fiscal NIF, compte bancaire, inscription au centre de santé","svc.4l3":"Journée d'inscription à l'université, sur place ou en ligne","svc.4l4":"Recherche de chambre ou de résidence avant le départ",
+"svc.5tag":"Option · Langues","svc.5h":"Parcours de préparation à l'anglais",
+"svc.5p":"Votre cursus est en anglais : c'est donc votre anglais que l'université et le consulat regarderont. Cours du soir en ligne, calés sur le calendrier des candidatures plutôt que sur un programme générique.",
+"svc.5l1":"Anglais académique à partir du B1, en groupes de six","svc.5l2":"Préparation à l'IELTS et au TOEFL, avec examens blancs","svc.5l3":"En option : portugais du quotidien, quatre semaines",
+"uni.eyebrow":"Où vous pourriez étudier","uni.h2":"Les établissements visés",
+"uni.p":"Nous ne retenons que des cursus enseignés en anglais — universités publiques, instituts polytechniques et établissements privés. Voici ceux que rejoignent le plus souvent nos étudiants.",
+"uni.1c":"Coimbra","uni.1s":"Fondée en 1290. Site du patrimoine mondial de l'UNESCO et ville étudiante par excellence.",
+"uni.2c":"Lisbonne","uni.2s":"La plus grande université du pays : le choix de facultés le plus large et de nombreux masters en anglais.",
+"uni.3c":"Porto","uni.3s":"Réputée en ingénierie, médecine et gestion, dans une ville qu'on ne quitte pas volontiers.",
+"uni.4c":"Lisbonne","uni.4s":"Moderne et internationale, connue en économie, informatique et santé publique.",
+"uni.5c":"Aveiro","uni.5s":"Un campus compact au bord de la lagune, réputé en télécoms et en science des matériaux.",
+"uni.6c":"Braga","uni.6s":"Deux campus dans le nord verdoyant, avec l'un des coûts de la vie les plus bas du pays.",
+"uni.7c":"Faro","uni.7s":"L'université portugaise la plus proche de l'Afrique du Nord, forte en tourisme et sciences marines.",
+"uni.8c":"Leiria","uni.8s":"La voie polytechnique : des cursus pratiques, tournés vers l'emploi, à frais réduits.",
+"how.eyebrow":"Comment ça marche","how.h2":"Six étapes, environ huit mois",
+"how.p":"Chaque rentrée suit le même ordre. Sautez une étape et la suivante se bloque — c'est la première raison pour laquelle un bon candidat perd une année.",
+"how.1h":"Bilan","how.1p":"Nous lisons votre diplôme, vos notes et votre budget, et nous vous disons clairement quels programmes sont réalistes — et lesquels ne le sont pas.",
+"how.2h":"Documents","how.2p":"Relevés, traductions, apostille de La Haye sur chaque original, et équivalence du diplôme du secondaire. Depuis le 9 juillet 2026, l'Algérie délivre elle aussi l'apostille : la Tunisie, l'Algérie et le Maroc sont donc tous couverts — un seul certificat au lieu de la légalisation consulaire. C'est la partie la plus lente : elle commence en premier.",
+"how.3h":"Candidature","how.3p":"Nous déposons dans plusieurs établissements en parallèle, par la voie étudiant international ou directement auprès de la faculté.",
+"how.4h":"Admission","how.4p":"Vous choisissez entre les offres, réglez les frais d'inscription et recevez la lettre d'admission que le consulat exigera.",
+"how.5h":"Visa","how.5p":"Le visa de résidence pour études, déposé au consulat du Portugal compétent, logement et assurance à l'appui.",
+"how.6h":"Arrivée","how.6p":"Inscription, rendez-vous AIMA, numéro fiscal, compte bancaire. En trois mois, vous êtes étudiant inscrit et résidant légalement au Portugal.",
+"how.cta":"Commencer par l'étape une",
+"st.eyebrow":"Votre statut","st.h2":"Ce que détient réellement un étudiant au Portugal",
+"st.p":"Être inscrit n'est pas un arrangement informel : cela ouvre un statut juridique précis, qu'il vaut mieux comprendre avant de candidater.",
+"st.ph":"Les faits, simplement",
+"st.l1":"Le visa d'études est converti, après l'arrivée, en titre de séjour pour études délivré par l'AIMA — une carte physique, renouvelable chaque année tant que vous restez inscrit.",
+"st.l2":"Son titulaire peut travailler à temps partiel pendant ses études, dans les limites fixées par la loi.",
+"st.l3":"Le titre permet de circuler pour de courts séjours dans l'espace Schengen.",
+"st.l4":"Après le diplôme, des voies légales permettent de rester — dont une période de recherche d'emploi et un changement de type de titre pour le travail ou la recherche.",
+"st.l5":"Les années passées légalement au Portugal comptent pour la résidence de longue durée. Les règles évoluent : nous vous renvoyons au texte en vigueur, pas à une rumeur.",
+"faq.eyebrow":"Questions","faq.h2":"Posées à chaque premier appel",
+"faq.1q":"Faut-il parler portugais ?","faq.1a":"Non. Les licences et masters que nous proposons sont entièrement enseignés en anglais, et le visa n'exige pas le portugais non plus. Ce qu'il faut, c'est une preuve de niveau d'anglais — généralement IELTS, TOEFL ou un équivalent accepté par l'établissement. Un peu de portugais aide une fois sur place, et nous l'enseignons, mais ce n'est jamais une condition d'admission.",
+"faq.2q":"Mes notes du bac sont-elles suffisantes ?","faq.2a":"Chaque établissement fixe ses propres critères pour les candidats internationaux, et certaines filières sont bien plus sélectives que d'autres. Nous vous situons avant que vous ne dépensiez un euro en traductions.",
+"faq.3q":"Quel montant faut-il justifier pour le visa ?","faq.3a":"Le consulat demande la preuve que vous pouvez subvenir à vos besoins pendant l'année, référencée au salaire minimum portugais, plus un logement payé et une assurance. Nous vous donnons le montant en vigueur et les formats acceptés.",
+"faq.4q":"Peut-on travailler en étudiant ?","faq.4a":"Oui, à temps partiel, dans les limites légales. Considérez-le comme un appoint, pas comme un moyen de financer toute l'année.",
+"faq.5q":"Mon conjoint ou mes enfants peuvent-ils venir ?","faq.5a":"Le regroupement familial existe pour les titulaires d'un titre de séjour, avec ses conditions de revenus et de logement. Signalez-le dès le premier appel pour que nous le prévoyions.",
+"faq.6q":"Combien coûte ABD Global Consulting ?","faq.6a":"Le premier bilan est gratuit. Chaque formule a un tarif fixe, communiqué par écrit avant de commencer, sans pourcentage sur quoi que ce soit. Nous ne promettons pas de visa — personne ne peut honnêtement le faire — nous préparons des dossiers solides.",
+"fct.eyebrow":"Six choses à savoir","fct.h2":"Le Portugal, par fragments",
+"fct.1n":"1290","fct.1":"L'année de fondation de Coimbra. C'est l'une des plus anciennes universités du monde encore en activité, inscrite au patrimoine mondial de l'UNESCO depuis 2013.",
+"fct.2n":"az-zulayj","fct.2":"La racine arabe d'<em>azulejo</em>, le célèbre carreau peint portugais. L'artisanat le plus emblématique du pays porte un nom arabe — et la géométrie qui va avec.",
+"fct.3n":"~800","fct.3":"Mots portugais courants d'origine arabe : azeite, açúcar, alface, almofada, alfaiate. Vous connaissez déjà plus de portugais que vous ne le pensez.",
+"fct.4n":"Top 10","fct.4":"La place habituelle du Portugal au Global Peace Index, année après année.",
+"fct.5n":"1985","fct.5":"L'année d'ouverture de la Mosquée centrale de Lisbonne. Lieux de prière et alimentation halal n'ont rien d'exceptionnel dans les grandes villes.",
+"fct.6n":"2 h","fct.6":"La durée approximative d'un vol direct pour rentrer. Le Portugal est le coin d'Europe le plus proche du Maghreb.",
+"ct.eyebrow":"Contact","ct.h2":"Envoyez-nous votre diplôme. Nous vous dirons où il peut vous mener.",
+"ct.p":"Écrivez-nous avec votre nom, votre pays, votre diplôme et le domaine que vous visez. Le premier bilan est gratuit et prend environ une semaine.",
+"ct.o1":"Tunis","ct.o2":"Alger","ct.o3":"Casablanca","ct.o4":"Lisbonne",
+"ct.wa":"WhatsApp — réponse la plus rapide","ct.wat":"Notes vocales bienvenues, en arabe ou en français.",
+"ct.tel":"Téléphone","ct.telt":"Du lundi au vendredi, 9h–18h (heure de Lisbonne).",
+"ct.em":"E-mail","ct.emt":"Joignez votre diplôme et vos relevés de notes en PDF.",
+"ft.disc":"ABD Global Consulting est un cabinet de conseil en éducation indépendant. Nous ne sommes ni une université, ni un consulat, ni une administration, et nous ne pouvons garantir une admission ou une décision de visa. Les frais, les délais et les règles migratoires sont fixés par les autorités portugaises et par chaque établissement, et changent sans préavis — nous vous renvoyons toujours à la source officielle."
+},
+
+pt: {
+"brand.sub":"Cursos em Portugal, leccionados em inglês",
+"nav.why":"Porque Portugal","nav.services":"O que fazemos","nav.unis":"Universidades","nav.how":"Como funciona","nav.contact":"Contacto",
+"hero.eyebrow":"Tunísia · Argélia · Marrocos","hero.h1a":"Estudar em Portugal é","hero.h1b":"mais fácil do que imagina",
+"hero.p":"Não precisa de português, de uma fortuna nem de um primo em Lisboa. Os cursos são leccionados em inglês. O que precisa são os documentos certos, na ordem certa, antes do prazo certo — e é esse o nosso trabalho.",
+"hero.cta1":"Veja se reúne condições — grátis","hero.cta2":"Ver os seis passos","hero.note":"Falamos consigo em árabe, francês, inglês ou português.",
+"fig1.n":"1 500–9 000 €","fig1.t":"Propinas anuais típicas para estudante de fora da UE num curso leccionado em inglês. Universidades e politécnicos públicos ficam no limite inferior; as instituições privadas são mais caras.",
+"fig2.n":"600–900 €","fig2.t":"Orçamento mensal de vida em Coimbra, Braga, Aveiro ou Leiria — menos do que na maior parte da Europa Ocidental.",
+"fig3.n":"1h45–2h45","fig3.t":"Duração de um voo direto de Casablanca, Argel ou Tunes para Lisboa. Perto o suficiente para ir a casa no Eid.",
+"fig.disc":"Valores indicativos para 2025/26. As propinas são fixadas curso a curso por cada instituição — confirmamos o valor exato da sua lista antes de qualquer candidatura.",
+"why.eyebrow":"Porque Portugal","why.h2":"Um país que já nos conhece",
+"why.p":"Portugal fala com o Norte de África há oito séculos. Não é um slogan: ouve-se na língua e vê-se nas paredes.",
+"why.1h":"Diplomas que viajam","why.1p":"Os diplomas portugueses seguem o Processo de Bolonha, pelo que são lidos e reconhecidos nos 27 países da UE e muito além.",
+"why.2h":"Ensino em inglês","why.2p":"Todos os cursos com que trabalhamos — licenciatura e mestrado — são leccionados inteiramente em inglês. Não precisa de português para estudar, para se matricular nem para o visto.",
+"why.3h":"Calmo e acessível","why.3p":"Portugal aparece sistematicamente entre os dez países mais pacíficos do mundo e continua a ser um dos mais baratos da Europa Ocidental para um estudante.",
+"why.4h":"Não se vai sentir estrangeiro","why.4p":"Mesquitas, carne halal e mercearias magrebinas são comuns em Lisboa e no Porto. A Mesquita Central de Lisboa está aberta desde 1985.",
+"svc.eyebrow":"O que fazemos","svc.h2":"Quatro pacotes, um processo",
+"svc.p":"A maioria das candidaturas falha na papelada, não nas notas. Escolha um pacote ou o percurso completo — o mesmo consultor acompanha o processo da primeira chamada ao primeiro semestre.",
+"svc.1tag":"Pacote 01 · Primeira avaliação gratuita","svc.1h":"Elegibilidade e escolha do curso",
+"svc.1p":"Uma chamada de 30 minutos e depois um relatório escrito: o que vale o seu baccalauréat ou diploma em Portugal e uma lista de cinco a oito cursos realistas, com propinas e prazos reais.",
+"svc.1l1":"Análise do diploma e dos certificados de notas","svc.1l2":"Plano de orçamento: propinas e custo de vida","svc.1l3":"Resposta honesta se o calendário não servir para esta entrada",
+"svc.2tag":"Pacote 02 · Admissão","svc.2h":"Candidatura e reconhecimento do diploma",
+"svc.2p":"Montamos e submetemos o processo. As licenciaturas seguem pelo Concurso Especial para Estudante Internacional; mestrados e doutoramentos vão diretamente à faculdade.",
+"svc.2l1":"Equivalência do diploma do secundário na DGES","svc.2l2":"Apostila de Haia e tradução certificada dos documentos","svc.2l3":"Carta de motivação e CV em inglês","svc.2l4":"Controlo de prazos em cada instituição da lista",
+"svc.3tag":"Pacote 03 · Visto","svc.3h":"Processo de visto de estudo",
+"svc.3p":"Com a carta de aceitação na mão, preparamos o visto de residência para estudo no consulado de Portugal: documentos, marcação e entrevista.",
+"svc.3l1":"Checklist completa, verificada duas vezes antes da entrega","svc.3l2":"Prova de meios de subsistência, alojamento e seguro de saúde","svc.3l3":"Marcação no consulado e entrevista simulada","svc.3l4":"Apoio se o consulado pedir documentos adicionais",
+"svc.4tag":"Pacote 04 · Chegada","svc.4h":"Os primeiros noventa dias",
+"svc.4p":"Aterrar não é o fim da papelada. Ficamos consigo nos passos que transformam um visto numa vida de estudante estabelecida.",
+"svc.4l1":"Marcação na AIMA para o título de residência","svc.4l2":"NIF, conta bancária, inscrição no centro de saúde","svc.4l3":"Dia da matrícula na universidade, presencial ou online","svc.4l4":"Procura de quarto ou residência antes da viagem",
+"svc.5tag":"Extra · Línguas","svc.5h":"Percurso de preparação em inglês",
+"svc.5p":"O seu curso é em inglês, por isso é o inglês que a universidade e o consulado vão avaliar. Aulas online ao final do dia, à medida do calendário das candidaturas.",
+"svc.5l1":"Inglês académico a partir do B1, em grupos de seis","svc.5l2":"Preparação para IELTS e TOEFL, com exames simulados","svc.5l3":"Opcional: português do dia a dia, quatro semanas",
+"uni.eyebrow":"Onde pode estudar","uni.h2":"Instituições a que nos candidatamos",
+"uni.p":"Só seleccionamos cursos leccionados em inglês — em universidades públicas, politécnicos e instituições privadas. Estes são os que os nossos estudantes mais procuram.",
+"uni.1c":"Coimbra","uni.1s":"Fundada em 1290. Património Mundial da UNESCO e a cidade universitária clássica do país.",
+"uni.2c":"Lisboa","uni.2s":"A maior universidade portuguesa, com a maior oferta de faculdades e de mestrados em inglês.",
+"uni.3c":"Porto","uni.3s":"Forte em engenharia, medicina e gestão, numa cidade de onde poucos querem sair.",
+"uni.4c":"Lisboa","uni.4s":"Moderna e internacional, conhecida em economia, informática e saúde pública.",
+"uni.5c":"Aveiro","uni.5s":"Um campus compacto junto à ria, com reputação em telecomunicações e engenharia de materiais.",
+"uni.6c":"Braga","uni.6s":"Dois campi no norte verde, com um dos custos de vida mais baixos do país.",
+"uni.7c":"Faro","uni.7s":"A universidade portuguesa mais próxima do Norte de África, forte em turismo e ciências do mar.",
+"uni.8c":"Leiria","uni.8s":"A via politécnica: cursos práticos, orientados para o emprego e com propinas mais baixas.",
+"how.eyebrow":"Como funciona","how.h2":"Seis passos, cerca de oito meses",
+"how.p":"Cada entrada segue a mesma ordem. Se salta um passo, o seguinte bloqueia — é a razão mais comum para um bom candidato perder um ano.",
+"how.1h":"Avaliação","how.1p":"Lemos o diploma, as notas e o orçamento e dizemos com clareza que cursos são realistas — e quais não são.",
+"how.2h":"Documentos","how.2p":"Certificados, traduções, apostila de Haia em cada original e equivalência do diploma do secundário. Desde 9 de julho de 2026 a Argélia também emite apostila, por isso a Tunísia, a Argélia e Marrocos estão todos cobertos — um só certificado em vez da legalização consular. É a parte mais lenta, por isso começa primeiro.",
+"how.3h":"Candidatura","how.3p":"Submetemos em várias instituições em paralelo, pela via do estudante internacional ou diretamente na faculdade.",
+"how.4h":"Aceitação","how.4p":"Escolhe entre as ofertas, paga a matrícula e recebe a carta de aceitação que o consulado vai pedir.",
+"how.5h":"Visto","how.5p":"O visto de residência para estudo, entregue no consulado de Portugal competente, com alojamento e seguro garantidos.",
+"how.6h":"Chegada","how.6p":"Matrícula, marcação na AIMA, NIF, conta bancária. Em três meses é estudante inscrito e reside legalmente em Portugal.",
+"how.cta":"Começar pelo primeiro passo",
+"st.eyebrow":"O seu estatuto","st.h2":"O que um estudante tem, de facto, em Portugal",
+"st.p":"Estar inscrito não é um arranjo informal: dá um estatuto legal definido, e vale a pena entendê-lo antes de se candidatar.",
+"st.ph":"Os factos, sem rodeios",
+"st.l1":"O visto de estudo é convertido, após a chegada, em título de residência para estudo emitido pela AIMA — um cartão físico, renovável cada ano enquanto se mantiver inscrito.",
+"st.l2":"Quem o detém pode trabalhar a tempo parcial durante os estudos, nos limites da lei.",
+"st.l3":"O título permite viagens de curta duração no espaço Schengen.",
+"st.l4":"Depois de concluir o curso há vias legais para ficar — incluindo um período para procura de emprego e a mudança de tipo de título para trabalho ou investigação.",
+"st.l5":"Os anos de residência legal em Portugal contam para a residência de longa duração. As regras mudam, por isso remetemos sempre para o texto em vigor e não para rumores.",
+"faq.eyebrow":"Perguntas","faq.h2":"Feitas em todas as primeiras chamadas",
+"faq.1q":"Preciso de falar português?","faq.1a":"Não. As licenciaturas e os mestrados com que trabalhamos são leccionados inteiramente em inglês, e o visto também não exige português. O que precisa é de comprovar o inglês — normalmente IELTS, TOEFL ou equivalente aceite pela instituição. Algum português ajuda depois de chegar, e nós ensinamos, mas nunca é condição de admissão.",
+"faq.2q":"As minhas notas do bac são suficientes?","faq.2a":"Cada instituição define as suas regras de entrada para candidatos internacionais e alguns cursos são muito mais competitivos. Dizemos-lhe onde está antes de gastar dinheiro em traduções.",
+"faq.3q":"Que dinheiro tenho de comprovar para o visto?","faq.3a":"O consulado pede prova de que consegue sustentar-se durante o ano, com referência ao salário mínimo português, mais alojamento pago e seguro. Damos-lhe o valor em vigor e os formatos aceites.",
+"faq.4q":"Posso trabalhar enquanto estudo?","faq.4a":"Sim, a tempo parcial e nos limites legais. Conte com isso como ajuda nas despesas, não como forma de financiar o ano todo.",
+"faq.5q":"O meu cônjuge ou os meus filhos podem vir?","faq.5a":"O reagrupamento familiar existe para titulares de título de residência, com condições próprias de rendimento e habitação. Diga-nos na primeira chamada para planearmos desde o início.",
+"faq.6q":"Quanto custa a ABD Global Consulting?","faq.6a":"A primeira avaliação é gratuita. Cada pacote tem um preço fixo, apresentado por escrito antes de começarmos, sem percentagens sobre nada. Não prometemos vistos — ninguém o pode fazer honestamente — preparamos processos sólidos.",
+"fct.eyebrow":"Seis coisas que vale a pena saber","fct.h2":"Portugal, aos pedaços",
+"fct.1n":"1290","fct.1":"O ano de fundação de Coimbra. É uma das universidades mais antigas do mundo ainda em atividade e Património Mundial da UNESCO desde 2013.",
+"fct.2n":"az-zulayj","fct.2":"A raiz árabe de <em>azulejo</em>. O artesanato mais reconhecível de Portugal tem nome árabe — e a geometria que vem com ele.",
+"fct.3n":"~800","fct.3":"Palavras portuguesas de uso diário com origem árabe: azeite, açúcar, alface, almofada, alfaiate. Já sabe mais português do que pensa.",
+"fct.4n":"Top 10","fct.4":"O lugar habitual de Portugal no Global Peace Index, ano após ano.",
+"fct.5n":"1985","fct.5":"O ano em que abriu a Mesquita Central de Lisboa. Espaços de oração e comida halal são normais nas cidades maiores.",
+"fct.6n":"2 h","fct.6":"O tempo de um voo direto para casa. Portugal é o canto da Europa mais próximo do Magrebe.",
+"ct.eyebrow":"Contacto","ct.h2":"Envie-nos o seu diploma. Dizemos-lhe até onde ele o pode levar.",
+"ct.p":"Escreva-nos com o nome, o país, o diploma e a área que quer estudar. A primeira avaliação não custa nada e leva cerca de uma semana.",
+"ct.o1":"Tunes","ct.o2":"Argel","ct.o3":"Casablanca","ct.o4":"Lisboa",
+"ct.wa":"WhatsApp — resposta mais rápida","ct.wat":"Mensagens de voz são bem-vindas, em árabe ou francês.",
+"ct.tel":"Telefone","ct.telt":"Segunda a sexta, 9:00–18:00 (hora de Lisboa).",
+"ct.em":"E-mail","ct.emt":"Anexe o diploma e o certificado de notas em PDF.",
+"ft.disc":"A ABD Global Consulting é uma consultora de educação independente. Não somos uma universidade, um consulado ou um organismo do Estado, e não podemos garantir uma admissão nem uma decisão de visto. Propinas, prazos e regras de imigração são definidos pelas autoridades portuguesas e por cada instituição, e mudam sem aviso — remetemos sempre para a fonte oficial."
+},
+
+ar: {
+"brand.sub":"شهادات من البرتغال، بالتدريس بالإنجليزية",
+"nav.why":"لماذا البرتغال","nav.services":"خدماتنا","nav.unis":"الجامعات","nav.how":"كيف نعمل","nav.contact":"اتصل بنا",
+"hero.eyebrow":"تونس · الجزائر · المغرب","hero.h1a":"الدراسة في البرتغال","hero.h1b":"أسهل مما تتصوّر",
+"hero.p":"لا تحتاج إلى البرتغالية، ولا إلى ثروة، ولا إلى قريب في لشبونة. البرامج تُدرَّس بالإنجليزية. ما تحتاجه هو الوثائق الصحيحة، بالترتيب الصحيح، قبل الموعد النهائي الصحيح — وهذا هو عملنا.",
+"hero.cta1":"تحقّق من أهليتك — مجانًا","hero.cta2":"اطّلع على الخطوات الستّ","hero.note":"نتحدّث معك بالعربية أو الفرنسية أو الإنجليزية أو البرتغالية.",
+"fig1.n":"1 500–9 000 €","fig1.t":"الرسوم الدراسية السنوية المعتادة لطالب من خارج الاتحاد الأوروبي في برنامج يُدرَّس بالإنجليزية. الجامعات والمعاهد العمومية هي الأقلّ تكلفة، والمؤسسات الخاصة أعلى.",
+"fig2.n":"600–900 €","fig2.t":"ميزانية المعيشة الشهرية في كويمبرا أو براغا أو أفيرو أو لييريا — أقلّ من معظم دول أوروبا الغربية.",
+"fig3.n":"1h45–2h45","fig3.t":"مدّة الرحلة المباشرة من الدار البيضاء أو الجزائر أو تونس إلى لشبونة. قريبة بما يكفي للعودة في العيد.",
+"fig.disc":"أرقام إرشادية لسنة 2025/26. تحدّد كلّ مؤسسة رسومها لكل تخصّص — نؤكّد لك المبلغ الدقيق قبل تقديم الملف.",
+"why.eyebrow":"لماذا البرتغال","why.h2":"بلد يعرفنا منذ زمن",
+"why.p":"ثمانية قرون من التواصل بين البرتغال وشمال إفريقيا. ليس شعارًا: تسمعه في اللغة وتراه على الجدران.",
+"why.1h":"شهادات معترف بها في كلّ مكان","why.1p":"الشهادات البرتغالية تتبع مسار بولونيا، فهي معترف بها في دول الاتحاد الأوروبي السبع والعشرين وخارجها.",
+"why.2h":"التدريس بالإنجليزية","why.2p":"جميع البرامج التي نوجّه إليها طلبتنا — الإجازة والماجستير — تُدرَّس بالإنجليزية بالكامل. لا تحتاج إلى البرتغالية للدراسة ولا للتسجيل ولا للتأشيرة.",
+"why.3h":"هادئة وميسورة","why.3p":"تُصنَّف البرتغال بانتظام بين أكثر عشر دول سلامًا في العالم، وتبقى من أقلّ دول أوروبا الغربية تكلفة على الطالب.",
+"why.4h":"لن تشعر بالغربة","why.4p":"المساجد والجزارات الحلال والبقالات المغاربية أمر عادي في لشبونة وبورتو. المسجد المركزي في لشبونة مفتوح منذ 1985.",
+"svc.eyebrow":"خدماتنا","svc.h2":"أربع صيغ، ملفّ واحد",
+"svc.p":"معظم الملفات تُرفض بسبب الوثائق، لا بسبب المعدّل. اختر صيغة واحدة أو المسار كامله — يبقى المستشار نفسه معك من أوّل اتصال إلى أوّل فصل دراسي.",
+"svc.1tag":"الصيغة 01 · تقييم أوّلي مجاني","svc.1h":"الأهلية واختيار التخصّص",
+"svc.1p":"اتصال مدّته ثلاثون دقيقة، ثمّ تقرير مكتوب: ما تساويه شهادة الباكالوريا أو شهادتك الجامعية في البرتغال، وقائمة من خمسة إلى ثمانية برامج واقعية برسومها ومواعيدها الحقيقية.",
+"svc.1l1":"مراجعة الشهادة وكشوف النقاط","svc.1l2":"خطة مالية: الرسوم ومصاريف المعيشة","svc.1l3":"إجابة صريحة إذا كان التوقيت غير مناسب لهذه الدورة",
+"svc.2tag":"الصيغة 02 · القبول","svc.2h":"الترشّح والاعتراف بالشهادة",
+"svc.2p":"نُعِدّ الملف ونودعه. ملفات الإجازة تمرّ عبر مناظرة الطالب الدولي (Concurso Especial para Estudante Internacional)، أمّا الماجستير والدكتوراه فتُقدَّم مباشرة إلى الكلية.",
+"svc.2l1":"معادلة شهادة التعليم الثانوي لدى DGES","svc.2l2":"أبوستيل لاهاي والترجمة المحلَّفة لكلّ وثيقة","svc.2l3":"رسالة الدوافع والسيرة الذاتية بالإنجليزية","svc.2l4":"متابعة المواعيد النهائية لكلّ مؤسسة",
+"svc.3tag":"الصيغة 03 · التأشيرة","svc.3h":"ملف تأشيرة الدراسة",
+"svc.3p":"بعد الحصول على القبول، نُحضّر تأشيرة الإقامة للدراسة لدى قنصلية البرتغال: الوثائق والموعد والمقابلة.",
+"svc.3l1":"قائمة كاملة بالوثائق، تُراجع مرّتين قبل الإيداع","svc.3l2":"إثبات الموارد المالية والسكن والتأمين الصحي","svc.3l3":"حجز الموعد القنصلي ومقابلة تدريبية","svc.3l4":"مواكبة إذا طلبت القنصلية وثائق إضافية",
+"svc.4tag":"الصيغة 04 · الوصول","svc.4h":"التسعون يومًا الأولى",
+"svc.4p":"الوصول لا ينهي الإجراءات. نبقى معك في الخطوات التي تحوّل التأشيرة إلى حياة طالب مستقرّة.",
+"svc.4l1":"موعد AIMA للحصول على بطاقة الإقامة","svc.4l2":"الرقم الجبائي NIF، الحساب البنكي، التسجيل في المركز الصحي","svc.4l3":"يوم التسجيل في الجامعة، حضوريًا أو عن بعد","svc.4l4":"البحث عن غرفة أو حيّ جامعي قبل السفر",
+"svc.5tag":"إضافة · اللغات","svc.5h":"مسار التحضير للإنجليزية",
+"svc.5p":"برنامجك بالإنجليزية، لذا فإنّ مستواك في الإنجليزية هو ما تنظر إليه الجامعة والقنصلية. دروس مسائية عبر الإنترنت، مبنيّة على رزنامة الترشّح لا على برنامج عامّ.",
+"svc.5l1":"الإنجليزية الأكاديمية من مستوى B1 فما فوق، في مجموعات من ستّة","svc.5l2":"التحضير لاختباري IELTS وTOEFL مع امتحانات تجريبية","svc.5l3":"اختياري: برتغالية الحياة اليومية، أربعة أسابيع",
+"uni.eyebrow":"أين يمكن أن تدرس","uni.h2":"المؤسسات التي نترشّح إليها",
+"uni.p":"لا نختار إلّا البرامج التي تُدرَّس بالإنجليزية — في الجامعات العمومية والمعاهد البوليتكنيكية والمؤسسات الخاصة. هذه أكثرها استقبالًا لطلبتنا.",
+"uni.1c":"كويمبرا","uni.1s":"تأسّست عام 1290. مُدرجة في قائمة التراث العالمي لليونسكو، وهي مدينة الطلبة بامتياز.",
+"uni.2c":"لشبونة","uni.2s":"أكبر جامعة في البرتغال، بأوسع اختيار للكليات وعدد كبير من برامج الماجستير بالإنجليزية.",
+"uni.3c":"بورتو","uni.3s":"قويّة في الهندسة والطبّ والتسيير، في مدينة لا يرغب الطلبة في مغادرتها.",
+"uni.4c":"لشبونة","uni.4s":"حديثة ودولية، معروفة في الاقتصاد والإعلاميات والصحة العمومية.",
+"uni.5c":"أفيرو","uni.5s":"حرم جامعي صغير على ضفاف البحيرة، بسمعة في الاتصالات وعلوم المواد.",
+"uni.6c":"براغا","uni.6s":"حرمان جامعيان في الشمال الأخضر، بأقلّ تكلفة معيشة في البلد.",
+"uni.7c":"فارو","uni.7s":"أقرب جامعة برتغالية إلى شمال إفريقيا، قويّة في السياحة وعلوم البحار.",
+"uni.8c":"لييريا","uni.8s":"المسار البوليتكنيكي: تكوين تطبيقي موجَّه للتشغيل برسوم أقلّ.",
+"how.eyebrow":"كيف نعمل","how.h2":"ستّ خطوات، نحو ثمانية أشهر",
+"how.p":"كلّ دورة تسجيل تتبع الترتيب نفسه. تخطَّ خطوة فتتعطّل التي بعدها — وهذا السبب الأوّل لخسارة سنة كاملة.",
+"how.1h":"التقييم","how.1p":"نقرأ شهادتك ونقاطك وميزانيتك، ونقول لك بصراحة أيّ البرامج واقعي وأيّها ليس كذلك.",
+"how.2h":"الوثائق","how.2p":"كشوف النقاط، الترجمات، أبوستيل لاهاي على كلّ وثيقة أصلية، ومعادلة شهادة الثانوي. منذ 9 يوليو 2026 أصبحت الجزائر تصدر الأبوستيل أيضًا، فتونس والجزائر والمغرب جميعها مشمولة — شهادة واحدة بدل التصديق القنصلي. هذه أطول مرحلة، لذلك تبدأ أوّلًا.",
+"how.3h":"الترشّح","how.3p":"نودع الملف في عدّة مؤسسات في الوقت نفسه، عبر مسار الطالب الدولي أو مباشرة لدى الكلية.",
+"how.4h":"القبول","how.4p":"تختار بين العروض، تدفع رسوم التسجيل، وتتحصّل على رسالة القبول التي تطلبها القنصلية.",
+"how.5h":"التأشيرة","how.5p":"تأشيرة الإقامة للدراسة، تُودَع في قنصلية البرتغال المختصّة، مع السكن والتأمين.",
+"how.6h":"الوصول","how.6p":"التسجيل، موعد AIMA، الرقم الجبائي، الحساب البنكي. في ثلاثة أشهر تصبح طالبًا مسجّلًا ومقيمًا بصفة قانونية في البرتغال.",
+"how.cta":"ابدأ بالخطوة الأولى",
+"st.eyebrow":"وضعك القانوني","st.h2":"ما يحمله الطالب فعليًا في البرتغال",
+"st.p":"التسجيل ليس ترتيبًا غير رسمي: هو وضع قانوني محدَّد، ومن الأفضل فهمه قبل الترشّح.",
+"st.ph":"الوقائع، بوضوح",
+"st.l1":"تُحوَّل تأشيرة الدراسة بعد الوصول إلى بطاقة إقامة للدراسة تصدرها AIMA — بطاقة فعلية، تُجدَّد كلّ سنة ما دمتَ مسجّلًا.",
+"st.l2":"يمكن لحاملها العمل بدوام جزئي إلى جانب الدراسة، في الحدود التي يقرّها القانون.",
+"st.l3":"تسمح البطاقة بالتنقّل لإقامات قصيرة داخل فضاء شنغن.",
+"st.l4":"بعد التخرّج توجد مسارات قانونية للبقاء — منها فترة للبحث عن عمل وتغيير نوع البطاقة للعمل أو البحث العلمي.",
+"st.l5":"سنوات الإقامة القانونية في البرتغال تُحسب في اتجاه الإقامة الطويلة المدى. القوانين تتغيّر، ونحن نحيلك إلى النصّ المعمول به لا إلى ما يُقال.",
+"faq.eyebrow":"أسئلة","faq.h2":"تُطرح في كلّ اتصال أوّل",
+"faq.1q":"هل يجب أن أتحدّث البرتغالية؟","faq.1a":"لا. برامج الإجازة والماجستير التي نعمل معها تُدرَّس بالإنجليزية بالكامل، والتأشيرة أيضًا لا تشترط البرتغالية. ما تحتاجه هو إثبات مستوى في الإنجليزية — عادةً IELTS أو TOEFL أو ما يعادلهما ممّا تقبله المؤسسة. بعض البرتغالية تساعدك بعد الوصول، ونحن ندرّسها، لكنّها ليست شرطًا للقبول أبدًا.",
+"faq.2q":"هل نقاط الباكالوريا كافية؟","faq.2a":"كلّ مؤسسة تضع شروطها للمترشّحين الدوليين، وبعض التخصّصات أكثر تنافسية من غيرها. نحدّد لك موقعك قبل أن تدفع أيّ مبلغ في الترجمات.",
+"faq.3q":"ما المبلغ المطلوب إثباته للتأشيرة؟","faq.3a":"تطلب القنصلية إثبات قدرتك على تحمّل نفقاتك خلال السنة، بالاستناد إلى الأجر الأدنى البرتغالي، إضافة إلى سكن مدفوع وتأمين. نعطيك المبلغ المعمول به والصيغ المقبولة.",
+"faq.4q":"هل يمكن العمل أثناء الدراسة؟","faq.4a":"نعم، بدوام جزئي وفي الحدود القانونية. اعتبره مساعدة على المصاريف لا وسيلة لتمويل السنة كاملة.",
+"faq.5q":"هل يمكن أن يأتي الزوج أو الأبناء؟","faq.5a":"التجمّع العائلي متاح لحاملي بطاقة الإقامة، بشروطه المتعلّقة بالمدخول والسكن. اذكر الأمر في أوّل اتصال لنأخذه في الحسبان من البداية.",
+"faq.6q":"كم تكلّف خدمات ABD Global Consulting؟","faq.6a":"التقييم الأوّل مجاني. لكلّ صيغة سعر ثابت يُعلَن كتابيًا قبل البدء، دون أيّ نسبة على أيّ شيء. لا نضمن التأشيرة — لا أحد يستطيع ذلك بصدق — نُعِدّ ملفات متينة.",
+"fct.eyebrow":"ستّ معلومات تستحقّ المعرفة","fct.h2":"البرتغال، في شذرات",
+"fct.1n":"1290","fct.1":"سنة تأسيس جامعة كويمبرا. من أقدم الجامعات في العالم التي لا تزال تدرّس، ومُدرجة في التراث العالمي لليونسكو منذ 2013.",
+"fct.2n":"الزُّليج","fct.2":"الأصل العربي لكلمة <em>azulejo</em>، القرميد البرتغالي الشهير. أشهر صناعة تقليدية في البرتغال تحمل اسمًا عربيًا — وهندسته كذلك.",
+"fct.3n":"~800","fct.3":"عدد الكلمات البرتغالية اليومية ذات الأصل العربي: azeite وaçúcar وalface وalmofada. أنت تعرف من البرتغالية أكثر ممّا تظنّ.",
+"fct.4n":"العشرة الأوائل","fct.4":"مرتبة البرتغال المعتادة في المؤشّر العالمي للسلام، سنة بعد سنة.",
+"fct.5n":"1985","fct.5":"سنة افتتاح المسجد المركزي في لشبونة. أماكن الصلاة والأكل الحلال أمر عادي في المدن الكبرى.",
+"fct.6n":"ساعتان","fct.6":"مدّة رحلة مباشرة للعودة إلى البلد تقريبًا. البرتغال هي الزاوية الأوروبية الأقرب إلى المغرب الكبير.",
+"ct.eyebrow":"اتصل بنا","ct.h2":"أرسل لنا شهادتك، ونقول لك إلى أين يمكن أن تأخذك.",
+"ct.p":"اكتب لنا باسمك وبلدك وشهادتك والمجال الذي تريد دراسته. التقييم الأوّل مجاني ويستغرق نحو أسبوع.",
+"ct.o1":"تونس","ct.o2":"الجزائر","ct.o3":"الدار البيضاء","ct.o4":"لشبونة",
+"ct.wa":"واتساب — أسرع ردّ","ct.wat":"الرسائل الصوتية مرحَّب بها، بالعربية أو الفرنسية.",
+"ct.tel":"الهاتف","ct.telt":"من الاثنين إلى الجمعة، 9:00–18:00 (بتوقيت لشبونة).",
+"ct.em":"البريد الإلكتروني","ct.emt":"أرفق شهادتك وكشوف نقاطك بصيغة PDF.",
+"ft.disc":"ABD Global Consulting مكتب استشارات تعليمية مستقلّ. نحن لسنا جامعة ولا قنصلية ولا إدارة حكومية، ولا يمكننا ضمان قبول أو قرار تأشيرة. الرسوم والمواعيد وقوانين الإقامة تحدّدها السلطات البرتغالية وكلّ مؤسسة على حدة، وتتغيّر دون إشعار — ونحيلك دائمًا إلى المصدر الرسمي."
+}
+};
+
+/* keep the original English so switching back is lossless */
+const EN = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
+
+function setLang(lang){
+  const dict = lang === 'en' ? EN : (DICT[lang] || EN);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = dict[el.dataset.i18n];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang button').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  });
+}
+
+document.querySelectorAll('[data-lang]').forEach(el => {
+  el.addEventListener('click', e => {
+    if (el.tagName === 'A') e.preventDefault();
+    setLang(el.dataset.lang);
+  });
+});
+
+/* open in the visitor's own language when it is one we speak */
+const guess = (navigator.language || 'en').slice(0,2).toLowerCase();
+if (['fr','pt','ar'].includes(guess)) setLang(guess);
+</script>
+</body>
+</html>
